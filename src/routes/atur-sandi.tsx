@@ -22,7 +22,13 @@ function ResetPage() {
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const password = String(new FormData(event.currentTarget).get("password") ?? "");
+    const form = new FormData(event.currentTarget);
+    const password = String(form.get("password") ?? "");
+    const confirmation = String(form.get("confirmation") ?? "");
+    if (password !== confirmation) {
+      toast.error("Konfirmasi kata sandi tidak sama.");
+      return;
+    }
     setBusy(true);
     const { error } = await supabase.auth.updateUser({ password });
     setBusy(false);
@@ -44,6 +50,18 @@ function ResetPage() {
           <Input
             id="password"
             name="password"
+            type="password"
+            minLength={8}
+            required
+            autoComplete="new-password"
+            className="h-12 bg-card text-base"
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="confirmation">Konfirmasi kata sandi</Label>
+          <Input
+            id="confirmation"
+            name="confirmation"
             type="password"
             minLength={8}
             required

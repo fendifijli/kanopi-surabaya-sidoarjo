@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Site } from "@/lib/site.functions";
 
 import { Reveal } from "./reveal";
+import { SiteImage } from "./site-image";
 
 export function BeforeAfter({ settings }: { settings: Site["settings"] }) {
   const [position, setPosition] = useState(50);
@@ -19,13 +20,13 @@ export function BeforeAfter({ settings }: { settings: Site["settings"] }) {
         </p>
       </Reveal>
       <div className="group relative aspect-[4/3] touch-pan-y overflow-hidden select-none md:aspect-[16/8]">
-        <img
+        <SiteImage
           src={settings.after_url}
           alt="Rumah setelah kanopi terpasang"
           loading="lazy"
           className="absolute inset-0 size-full object-cover"
         />
-        <img
+        <SiteImage
           src={settings.before_url}
           alt="Rumah sebelum kanopi terpasang"
           loading="lazy"

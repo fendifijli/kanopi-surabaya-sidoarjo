@@ -5,6 +5,7 @@ import { SERVICES } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 import { ImageReveal, Reveal } from "./reveal";
+import { SiteImage } from "./site-image";
 
 const LAYOUT = [
   { span: "md:col-span-7", aspect: "aspect-[4/3]" },
@@ -29,7 +30,7 @@ export function Services() {
           return (
             <article key={service.type} className={cn("group", layout.span)}>
               <ImageReveal className={cn("overflow-hidden", layout.aspect)}>
-                <img
+                <SiteImage
                   src={service.image}
                   alt={service.alt}
                   loading="lazy"

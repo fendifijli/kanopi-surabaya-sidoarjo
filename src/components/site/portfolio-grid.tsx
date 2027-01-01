@@ -4,6 +4,8 @@ import { AnimatePresence, motion } from "motion/react";
 import type { SiteProject } from "@/lib/site.functions";
 import { cn } from "@/lib/utils";
 
+import { SiteImage } from "./site-image";
+
 const ASPECTS = ["aspect-[4/5]", "aspect-[3/2]", "aspect-square", "aspect-[3/2]", "aspect-[5/6]"];
 
 export function PortfolioGrid({
@@ -63,7 +65,7 @@ export function PortfolioGrid({
               >
                 <div className={cn("bg-secondary", ASPECTS[i % ASPECTS.length])}>
                   {project.photos[0] && (
-                    <img
+                    <SiteImage
                       src={project.photos[0]}
                       alt={`${project.title}, ${project.canopy_type}`}
                       loading="lazy"

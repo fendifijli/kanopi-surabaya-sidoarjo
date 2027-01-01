@@ -172,6 +172,7 @@ export function SiteShell({
     <>
       <Header overlay={overlay} />
       <motion.main
+        id="konten-utama"
         className={overlay ? undefined : "pt-18 md:pt-20"}
         initial={navigated ? { opacity: 0 } : false}
         animate={{ opacity: 1 }}

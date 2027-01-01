@@ -24,9 +24,14 @@ export function PageNotFound() {
   return (
     <div className="shell flex min-h-svh flex-col items-start justify-center gap-6">
       <h1 className="display-lg">Halaman tidak ditemukan</h1>
-      <Button asChild size="xl">
-        <a href="/portofolio">Lihat portofolio</a>
-      </Button>
+      <div className="flex flex-wrap gap-3">
+        <Button asChild size="xl">
+          <a href="/">Kembali ke beranda</a>
+        </Button>
+        <Button asChild size="xl" variant="line">
+          <a href="/portofolio">Lihat portofolio</a>
+        </Button>
+      </div>
     </div>
   );
 }

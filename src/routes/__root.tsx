@@ -150,6 +150,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <MotionConfig reducedMotion="user">
+        <a
+          href="#konten-utama"
+          className="sr-only fixed left-4 top-4 z-[100] bg-background px-4 py-3 text-foreground focus:not-sr-only"
+        >
+          Lewati ke konten utama
+        </a>
         <Outlet />
       </MotionConfig>
       <Toaster position="top-center" />

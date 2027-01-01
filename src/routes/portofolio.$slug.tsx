@@ -8,6 +8,7 @@ import { SiteShell } from "@/components/site/site-shell";
 import { Button } from "@/components/ui/button";
 import { pageMeta } from "@/lib/head";
 import { siteQuery } from "@/lib/site-query";
+import { SiteImage } from "@/components/site/site-image";
 
 export const Route = createFileRoute("/portofolio/$slug")({
   loader: async ({ context, params }) => {
@@ -59,7 +60,7 @@ function ProjectPage() {
         <h1 className="display-xl mt-4">{project.title}</h1>
         {cover && (
           <ImageReveal className="mt-8 aspect-[4/3] overflow-hidden md:mt-12 md:aspect-[2/1]">
-            <img
+            <SiteImage
               src={cover}
               alt={`${project.title}, tampak utama`}
               fetchPriority="high"
@@ -81,7 +82,7 @@ function ProjectPage() {
         {rest.length > 0 && (
           <div className="gap-5 sm:columns-2">
             {rest.map((photo, i) => (
-              <img
+              <SiteImage
                 key={photo}
                 src={photo}
                 alt={`${project.title}, foto ${i + 2}`}

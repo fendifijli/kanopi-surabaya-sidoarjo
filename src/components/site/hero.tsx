@@ -6,6 +6,8 @@ import heroMobile from "@/assets/hero-rumah-senja-mobile.webp.asset.json";
 import hero from "@/assets/hero-rumah-senja.webp.asset.json";
 import { Button } from "@/components/ui/button";
 
+import { SiteImage } from "./site-image";
+
 const LINES = ["Kami Tidak Hanya Membangun Kanopi.", "Kami Mengubah Tampilan Rumah."];
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -23,7 +25,7 @@ export function Hero() {
       <motion.div className="absolute inset-0 -z-20" style={reduced ? {} : { y }}>
         <picture>
           <source media="(max-width: 767px)" srcSet={heroMobile.url} />
-          <img
+          <SiteImage
             src={hero.url}
             alt="Rumah mewah modern dengan kanopi besi elegan saat senja"
             width={2048}

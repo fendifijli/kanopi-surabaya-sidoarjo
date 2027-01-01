@@ -10,6 +10,8 @@ import { pageMeta } from "@/lib/head";
 import { siteQuery } from "@/lib/site-query";
 import { cn } from "@/lib/utils";
 
+import { SiteImage } from "@/components/site/site-image";
+
 export const Route = createFileRoute("/layanan")({
   loader: ({ context }) => context.queryClient.ensureQueryData(siteQuery),
   head: () => ({
@@ -41,7 +43,7 @@ function ServicesPage() {
                   i % 2 === 1 && "md:order-2",
                 )}
               >
-                <img
+                <SiteImage
                   src={service.image}
                   alt={service.alt}
                   loading={i === 0 ? "eager" : "lazy"}

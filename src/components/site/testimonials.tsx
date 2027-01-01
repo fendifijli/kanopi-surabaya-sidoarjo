@@ -1,6 +1,7 @@
 import type { Site } from "@/lib/site.functions";
 
 import { ImageReveal, Reveal } from "./reveal";
+import { SiteImage } from "./site-image";
 
 /** Shows only reviews the owner entered; with none, the section stays off the page. */
 export function Testimonials({ testimonials }: { testimonials: Site["testimonials"] }) {
@@ -18,7 +19,7 @@ export function Testimonials({ testimonials }: { testimonials: Site["testimonial
           >
             {t.photo_url && (
               <ImageReveal className="aspect-[4/3] overflow-hidden">
-                <img
+                <SiteImage
                   src={t.photo_url}
                   alt={`Proyek kanopi ${t.customer_name}`}
                   loading="lazy"
