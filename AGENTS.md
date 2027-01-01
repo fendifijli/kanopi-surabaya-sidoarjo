@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Public pages read all content through `getSite` (anonymous role, published rows); admin screens write with the signed-in browser client so row-level security decides access.
+- Buckets are private because the workspace blocks public ones: store admin photos as `storage:<path>` and resolve them to signed URLs.
+- Admin access comes from the `admin_emails` allowlist through `claim_admin()`; never grant the role from client code.
+- Dark page bands use the `.dark` class so shared components follow the same tokens.

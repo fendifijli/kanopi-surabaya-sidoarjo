@@ -10,33 +10,148 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AturSandiRouteImport } from './routes/atur-sandi'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as KontakRouteImport } from './routes/kontak'
+import { Route as LayananRouteImport } from './routes/layanan'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as PortofolioIndexRouteImport } from './routes/portofolio.index'
+import { Route as PortofolioSlugRouteImport } from './routes/portofolio.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AturSandiRoute = AturSandiRouteImport.update({
+  id: '/atur-sandi',
+  path: '/atur-sandi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KontakRoute = KontakRouteImport.update({
+  id: '/kontak',
+  path: '/kontak',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LayananRoute = LayananRouteImport.update({
+  id: '/layanan',
+  path: '/layanan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const PortofolioIndexRoute = PortofolioIndexRouteImport.update({
+  id: '/portofolio/',
+  path: '/portofolio/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortofolioSlugRoute = PortofolioSlugRouteImport.update({
+  id: '/portofolio/$slug',
+  path: '/portofolio/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/atur-sandi': typeof AturSandiRoute
+  '/auth': typeof AuthRoute
+  '/faq': typeof FaqRoute
+  '/kontak': typeof KontakRoute
+  '/layanan': typeof LayananRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/portofolio/$slug': typeof PortofolioSlugRoute
+  '/portofolio/': typeof PortofolioIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/atur-sandi': typeof AturSandiRoute
+  '/auth': typeof AuthRoute
+  '/faq': typeof FaqRoute
+  '/kontak': typeof KontakRoute
+  '/layanan': typeof LayananRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/portofolio/$slug': typeof PortofolioSlugRoute
+  '/portofolio': typeof PortofolioIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/atur-sandi': typeof AturSandiRoute
+  '/auth': typeof AuthRoute
+  '/faq': typeof FaqRoute
+  '/kontak': typeof KontakRoute
+  '/layanan': typeof LayananRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/portofolio/$slug': typeof PortofolioSlugRoute
+  '/portofolio/': typeof PortofolioIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/atur-sandi'
+    | '/auth'
+    | '/faq'
+    | '/kontak'
+    | '/layanan'
+    | '/admin'
+    | '/portofolio/$slug'
+    | '/portofolio/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/atur-sandi'
+    | '/auth'
+    | '/faq'
+    | '/kontak'
+    | '/layanan'
+    | '/admin'
+    | '/portofolio/$slug'
+    | '/portofolio'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/atur-sandi'
+    | '/auth'
+    | '/faq'
+    | '/kontak'
+    | '/layanan'
+    | '/_authenticated/admin'
+    | '/portofolio/$slug'
+    | '/portofolio/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AturSandiRoute: typeof AturSandiRoute
+  AuthRoute: typeof AuthRoute
+  FaqRoute: typeof FaqRoute
+  KontakRoute: typeof KontakRoute
+  LayananRoute: typeof LayananRoute
+  PortofolioSlugRoute: typeof PortofolioSlugRoute
+  PortofolioIndexRoute: typeof PortofolioIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +163,93 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/atur-sandi': {
+      id: '/atur-sandi'
+      path: '/atur-sandi'
+      fullPath: '/atur-sandi'
+      preLoaderRoute: typeof AturSandiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kontak': {
+      id: '/kontak'
+      path: '/kontak'
+      fullPath: '/kontak'
+      preLoaderRoute: typeof KontakRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/layanan': {
+      id: '/layanan'
+      path: '/layanan'
+      fullPath: '/layanan'
+      preLoaderRoute: typeof LayananRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/portofolio/': {
+      id: '/portofolio/'
+      path: '/portofolio'
+      fullPath: '/portofolio/'
+      preLoaderRoute: typeof PortofolioIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portofolio/$slug': {
+      id: '/portofolio/$slug'
+      path: '/portofolio/$slug'
+      fullPath: '/portofolio/$slug'
+      preLoaderRoute: typeof PortofolioSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AturSandiRoute: AturSandiRoute,
+  AuthRoute: AuthRoute,
+  FaqRoute: FaqRoute,
+  KontakRoute: KontakRoute,
+  LayananRoute: LayananRoute,
+  PortofolioSlugRoute: PortofolioSlugRoute,
+  PortofolioIndexRoute: PortofolioIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
